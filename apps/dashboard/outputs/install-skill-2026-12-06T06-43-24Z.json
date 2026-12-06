@@ -1,0 +1,124 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "install-skill",
+        "description": "Installed & merged clawhunter-skills (2 skills) to main"
+      },
+      "children": [
+        "status_row",
+        "summary",
+        "sep1",
+        "steps_heading",
+        "steps",
+        "sep2",
+        "alert"
+      ]
+    },
+    "status_row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_skills",
+        "badge_disabled"
+      ]
+    },
+    "badge_skills": {
+      "type": "Badge",
+      "props": {
+        "text": "2 skills",
+        "variant": "default"
+      },
+      "children": []
+    },
+    "badge_disabled": {
+      "type": "Badge",
+      "props": {
+        "text": "disabled",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "summary": {
+      "type": "Text",
+      "props": {
+        "text": "Installed & merged clawhunter-skills (2 skills) to main. They land disabled in the clawhunter-skills pack.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "steps_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Next steps",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "steps": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "step1",
+        "step2",
+        "step3"
+      ]
+    },
+    "step1": {
+      "type": "Text",
+      "props": {
+        "text": "1. Enable the clawhunter-skills pack in the dashboard.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "step2": {
+      "type": "Text",
+      "props": {
+        "text": "2. Review the onchain_writes capabilities.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "step3": {
+      "type": "Text",
+      "props": {
+        "text": "3. Flip enabled: true.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "type": "warning",
+        "title": "Review onchain_writes before enabling",
+        "message": "Review the onchain_writes capabilities before setting enabled: true."
+      },
+      "children": []
+    }
+  }
+}

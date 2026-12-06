@@ -1,0 +1,16 @@
+{
+  "skill": "install-skill",
+  "last_analyzed": "2026-12-06T06:43:24Z",
+  "quality_score": 3,
+  "assessment": "Reports the install and merge to main, the pack landing disabled, and clear next steps, but gives no PR number, commit SHA, or link to verify the merge.",
+  "flags": [],
+  "avg_score": 3,
+  "history": [
+    {
+      "date": "2026-12-06",
+      "score": 3,
+      "ts": "2026-12-06T06:43:24Z",
+      "harness": "claude"
+    }
+  ]
+}

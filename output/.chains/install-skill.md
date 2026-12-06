@@ -1,0 +1,1 @@
+Installed & merged clawhunter-skills (2 skills) to main - they land disabled in the clawhunter-skills pack; enable the pack in the dashboard, review the onchain_writes capabilities, then flip enabled: true.
