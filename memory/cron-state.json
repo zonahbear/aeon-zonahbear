@@ -9,5 +9,17 @@
     "success_rate": 1,
     "last_error": null,
     "last_quality_score": 3
+  },
+  "github-monitor": {
+    "last_dispatch": "2026-12-06T15:58:28Z",
+    "last_status": "dispatched"
+  },
+  "self-improve": {
+    "last_dispatch": "2026-12-06T15:58:28Z",
+    "last_status": "dispatched"
+  },
+  "heartbeat": {
+    "last_dispatch": "2026-12-06T15:58:28Z",
+    "last_status": "dispatched"
   }
 }
