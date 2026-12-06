@@ -18,6 +18,8 @@ export const SKILL_ICONS: Record<string, string> = {
   "canister-audit": "<ellipse cx='9' cy='5' rx='5' ry='2'/><path d='M4 5v9c0 1.1 2.2 2 5 2 .5 0 1 0 1.4-.1'/><path d='M14 5v4'/><circle cx='16' cy='15' r='3.5'/><path d='M18.5 17.5 21 20'/>",
   "canister-status": "<ellipse cx='12' cy='5' rx='6' ry='2.5'/><path d='M6 5v13c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5'/><path d='M3 13h3l2-3 2 5 2-3h4'/>",
   "changelog": "<path d='M3 12a9 9 0 1 0 9-9 9.8 9.8 0 0 0-6.7 2.7L3 8'/><path d='M3 3v5h5'/><path d='M12 7v5l4 2'/>",
+  "clawhunter-bounties": "<path d='M21 8l-9-5-9 5 9 5 9-5z'/><path d='M3 8v8l9 5 9-5V8'/><path d='M12 13v8'/>",
+  "clawhunter-content-studio": "<path d='M21 8l-9-5-9 5 9 5 9-5z'/><path d='M3 8v8l9 5 9-5V8'/><path d='M12 13v8'/>",
   "competitor-monitor": "<path d='M5 3v3M9 3v3'/><rect x='3' y='6' width='6' height='13' rx='3'/><rect x='15' y='6' width='6' height='13' rx='3'/><path d='M9 12h6'/>",
   "compute-resell": "<rect x='3' y='4' width='18' height='7' rx='2'/><rect x='3' y='13' width='18' height='7' rx='2'/><path d='M7 7.5h.01'/><path d='M7 16.5h.01'/>",
   "cortx-reliability": "<path d='M22 12h-4l-3 9L9 3l-3 9H2'/>",
