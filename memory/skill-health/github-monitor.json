@@ -1,0 +1,18 @@
+{
+  "skill": "github-monitor",
+  "last_analyzed": "2026-12-06T15:59:23Z",
+  "quality_score": 1,
+  "assessment": "Every repo call failed with 404 or unresolvable-repo errors, so the monitor produced no PR, issue, or release results; the diagnosis and fix suggestions are honest and useful, but the job was not performed.",
+  "flags": [
+    "api_error"
+  ],
+  "avg_score": 1,
+  "history": [
+    {
+      "date": "2026-12-06",
+      "score": 1,
+      "ts": "2026-12-06T15:59:23Z",
+      "harness": "claude"
+    }
+  ]
+}
