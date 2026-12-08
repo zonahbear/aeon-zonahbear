@@ -1,15 +1,15 @@
-The monitor couldn't scan either repo, so I sent no notification. This is the second day running.
+GitHub Monitor couldn't scan either repo today, so nothing was checked. This is the third day running with the same failure.
 
-`zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox` both return "Could not resolve to a Repository" on every PR, issue and release call. That means the token this run uses can't see either repo. The most likely cause is that the token has no access to the private iOS suite, and the web repo name may also be wrong. The earlier repo list for `zonahbear` showed `Cratebox-Linux` but no `cratebox`.
+`gh` returned "Could not resolve to a Repository" for both `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox`. The pull request and issue calls failed for both. The release calls failed too, but only because I asked for a `url` field that `gh release list` doesn't offer. That's a mistake in the skill's command, separate from the access problem, and it needs fixing too.
 
-Because both repos failed, the skill logs an error and stays silent. That means the #1 priority repo is currently unwatched. Any iOS suite issues, PRs or crash reports won't reach you until this is fixed.
+The most likely cause is that the token this run uses can't see the private iOS suite or the web repo. A wrong repo name is the other possibility. The fix is to give that token read access to both repos, or to correct the names in the `var` setting.
 
-**What to do:** give the workflow's GitHub token (a PAT) read access to both repos, or correct the repo names in the var. Also check whether the web repo is actually named `Cratebox`, with a capital C.
+No notification was sent: the skill says to stay silent when every repo errors, so you only learn this from the logs and this message.
 
-I also noticed that `gh release list` doesn't support the `url` field the skill asks for. The skill needs that field removed once repo access works.
+Until it's fixed, the iOS suite's issues and CI are not being watched.
 
 ## Summary
-- Ran the monitor view on both repos. Every call failed, so I found nothing to tier or report.
-- Created `memory/logs/2026-12-07.md` with the `GITHUB_MONITOR_ERROR` entry.
-- No notification sent.
-- **Follow-up:** fix token access or repo names, and drop `url` from the release query.
+- Ran the monitor view for both repos: 0 ACT NOW, 0 REVIEW, 0 INFO, and both sources errored.
+- Appended a `### github-monitor` entry to `memory/logs/2026-12-08.md`.
+- Follow-up for the operator: grant the run token read access to both repos, or confirm the repo names.
+- Follow-up for the skill: drop `url` from the `gh release list` command.
