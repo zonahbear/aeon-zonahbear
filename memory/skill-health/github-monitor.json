@@ -1,8 +1,8 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-09T16:35:35Z",
+  "last_analyzed": "2026-12-10T23:34:29Z",
   "quality_score": 1,
-  "assessment": "Honest error report: every repo, PR, issue, and release call failed, so the monitor delivered no PR, issue, or release findings. The access-error diagnosis and follow-up are useful but do not substitute for the scan.",
+  "assessment": "Every PR, issue, and release call failed with repo-resolution errors, so the monitor produced no watch data for either repo; the error diagnosis is reasonable but the job did not complete.",
   "flags": [
     "api_error"
   ],
@@ -30,6 +30,12 @@
       "date": "2026-12-09",
       "score": 1,
       "ts": "2026-12-09T16:35:35Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-10",
+      "score": 1,
+      "ts": "2026-12-10T23:34:29Z",
       "harness": "claude"
     }
   ]
