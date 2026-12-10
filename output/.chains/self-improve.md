@@ -1,14 +1,16 @@
-I made no change this run and opened no PR. The one recurring problem can't be fixed by editing a skill or config file.
+I made no fix this run and opened no PR. The one recurring problem is something I can't fix from here.
 
-`github-monitor` has failed for two days running, on 2026-12-06 and 12-07. Both `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox` return "Could not resolve to a Repository". The run token most likely can't see those repos. The iOS suite is private, and the 12-06 repo list for `zonahbear` showed only `aeon-zonahbear`, `apple-ncm`, `Cratebox-Linux` and `honda-t7w-re`. This blinds monitoring on your #1 priority.
+`github-monitor` has failed for four days in a row. Every pull request, issue and release call on `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox` returns "Could not resolve to a Repository". Either the token can't see those repos (the iOS suite is private) or the repo names are wrong. A skill prompt change can't fix either one.
 
-**Action for you:** give the `GH_TOKEN` PAT read access to both repos. If the repo names are wrong, correct the `var` in `aeon.yml`.
+Because of this, the monitor is watching nothing on your top-priority repo.
 
-Everything else in the last two days of logs ran clean (`install-skill`, `heartbeat`). There are 0 open improvement PRs, so the 3-PR limit wasn't a factor.
+**You need to do one of these:**
+- Give the GitHub token read access to both repos.
+- Check that the names in `aeon.yml` are correct.
 
-I logged this to `memory/logs/2026-12-08.md` and sent no notification. The access problem was already flagged in the earlier logs.
+I added a `self-improve` entry to `memory/logs/2026-12-09.md`.
 
 ## Summary
-- Mode: improve, nothing to fix in the repo.
-- Files modified: `memory/logs/2026-12-08.md` (created).
-- Follow-up: operator needs to fix token access for `github-monitor`.
+- Mode: improve. There were 0 open improvement PRs, so the limit wasn't a factor.
+- Files modified: `memory/logs/2026-12-09.md` only.
+- Follow-up for you: fix the token access or repo names above.
