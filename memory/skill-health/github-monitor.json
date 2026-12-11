@@ -1,12 +1,12 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-10T23:34:29Z",
-  "quality_score": 1,
-  "assessment": "Every PR, issue, and release call failed with repo-resolution errors, so the monitor produced no watch data for either repo; the error diagnosis is reasonable but the job did not complete.",
+  "last_analyzed": "2026-12-11T12:21:05Z",
+  "quality_score": 2,
+  "assessment": "Honest, verifiable diagnosis of gh access failures with clear fix steps, but the monitor produced no scan results for either repo, so the skill's core job was not completed.",
   "flags": [
     "api_error"
   ],
-  "avg_score": 1,
+  "avg_score": 1.17,
   "history": [
     {
       "date": "2026-12-06",
@@ -36,6 +36,12 @@
       "date": "2026-12-10",
       "score": 1,
       "ts": "2026-12-10T23:34:29Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-11",
+      "score": 2,
+      "ts": "2026-12-11T12:21:05Z",
       "harness": "claude"
     }
   ]
