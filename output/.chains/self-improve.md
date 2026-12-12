@@ -1,16 +1,17 @@
-I made no fix this run and opened no PR. The one recurring problem is something I can't fix from here.
+I made no changes this run and opened no PR. Open improvement PRs are at 0, so nothing blocked it. The only recurring problem is one a skill edit can't fix.
 
-`github-monitor` has failed for four days in a row. Every pull request, issue and release call on `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox` returns "Could not resolve to a Repository". Either the token can't see those repos (the iOS suite is private) or the repo names are wrong. A skill prompt change can't fix either one.
+**github-monitor can't see either focus repo.** For six days running, its PR and issue calls have returned "Could not resolve to a Repository" for `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox`. It can only see four public repos: aeon-zonahbear, apple-ncm, Cratebox-Linux and honda-t7w-re. That means the iOS suite, your #1 priority, isn't being monitored at all.
 
-Because of this, the monitor is watching nothing on your top-priority repo.
+Because of that gap, I only changed the log, not any skill. The skill is behaving correctly: it isn't notifying, and heartbeat has already reported the error within 48 hours.
 
-**You need to do one of these:**
-- Give the GitHub token read access to both repos.
-- Check that the names in `aeon.yml` are correct.
+**Two things you need to do:**
+- Give the `GH_TOKEN` the aeon workflow uses access to the private iOS suite repo.
+- Confirm the web app's real repo name. `zonahbear/cratebox` isn't listed, so it may be `Cratebox-Linux` or a rename. If so, update the repo list in the github-monitor var in `aeon.yml`.
 
-I added a `self-improve` entry to `memory/logs/2026-12-09.md`.
+I logged this under a `### self-improve (2026-12-12)` entry in `memory/logs/2026-12-11.md`, the latest log file.
 
 ## Summary
-- Mode: improve. There were 0 open improvement PRs, so the limit wasn't a factor.
-- Files modified: `memory/logs/2026-12-09.md` only.
-- Follow-up for you: fix the token access or repo names above.
+- Checked open PRs (0), the last two days of logs and `MEMORY.md`.
+- Found only the github-monitor token and repo-name problem above.
+- Modified `memory/logs/2026-12-11.md` (log entry only).
+- Follow-up for you: fix the token scope and the repo name.
