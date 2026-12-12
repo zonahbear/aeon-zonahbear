@@ -1,12 +1,11 @@
-HEARTBEAT_OK · STATUS_PAGE=OK
+The fleet is healthy, but the status page reads 🟡 WATCH because `github-monitor` can't see either focus repo. I sent no notification, since that error was already reported within the last 48 hours.
 
-The fleet is healthy, so I sent no notification.
-- **Skills:** no failed, stuck or chronically failing skills. github-monitor, heartbeat and self-improve all show 100% success.
-- **Not yet run:** autoresearch and auto-workflow have never run. They are on-demand, so that is expected.
-- **PRs and issues:** 0 open PRs, 0 open issues.
-- **github-monitor repo access:** it still can't resolve `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox`, so it has no read on the iOS suite. It was already reported within the last 48 hours, so I didn't repeat it. The token probably can't see the private iOS repo, or the repo names are wrong.
+- **Skills:** none are failed or stuck, and none have consecutive failures. `self-improve`, `github-monitor`, `heartbeat` and `install-skill` all show 100% success. `autoresearch` and `auto-workflow` haven't run yet.
+- **GitHub:** there are 0 open PRs and 0 open issues.
+- **The one flag:** `github-monitor` has hit "Could not resolve to a Repository" on `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox` for several days running. It still records the run as a success, so the fleet check doesn't catch it. This is the biggest gap against the strategy, because nobody is watching the iOS suite for issues or build problems.
+- **What I need from you:** give `GH_TOKEN` access to the private iOS suite. Also confirm the web app's repo name, because `zonahbear/cratebox` isn't in the public repo list (I only saw `Cratebox-Linux`, `aeon-zonahbear`, `apple-ncm` and `honda-t7w-re`).
 
 ## Summary
-- Rewrote `docs/status.md` with an updated timestamp of 2026-12-11 12:20 UTC and the next scheduled run (self-improve, 18:00 UTC).
-- Created `memory/logs/2026-12-11.md` with the heartbeat entry.
-- Follow-up for the operator: fix github-monitor's access to the two Cratebox repos, since the iOS suite is the top priority.
+- Rewrote `docs/status.md` (updated 2026-12-12 22:16 UTC, overall 🟡 WATCH).
+- Appended a `### heartbeat` entry to `memory/logs/2026-12-12.md`.
+- Follow-up for you: fix the token scope and repo name above.
