@@ -1,12 +1,12 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-13T09:48:07Z",
+  "last_analyzed": "2026-12-14T17:21:38Z",
   "quality_score": 1,
-  "assessment": "The run failed: every gh call returned 'Could not resolve to a Repository', so no PRs, issues, or releases were scanned. The report is honest and diagnoses the token-access cause, but it delivers no monitoring result.",
+  "assessment": "Honest failure report: both repo scans errored on access, so no PRs, issues, or releases were read. The diagnosis and fix are useful, but the monitor delivered no result.",
   "flags": [
     "api_error"
   ],
-  "avg_score": 1.13,
+  "avg_score": 1.11,
   "history": [
     {
       "date": "2026-12-06",
@@ -54,6 +54,12 @@
       "date": "2026-12-13",
       "score": 1,
       "ts": "2026-12-13T09:48:07Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-14",
+      "score": 1,
+      "ts": "2026-12-14T17:21:38Z",
       "harness": "claude"
     }
   ]
