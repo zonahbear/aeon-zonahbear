@@ -1,14 +1,10 @@
-Heartbeat found no failed or stuck skills, so I sent no notification. The status page reads 🟡 WATCH because github-monitor still can't see your repos.
+The heartbeat check is done, and the fleet status is 🟡 WATCH. I sent no notification, because the one flag was already reported within the last 48 hours.
 
-- **Skills:** all four with a run history succeeded on their last run, with 0 consecutive failures. `autoresearch` and `auto-workflow` have never run, and both are on-demand.
-- **PRs and issues:** there are no open PRs, no urgent issues, and no open tracked issues.
-- **github-monitor:** it has returned "Could not resolve to a Repository" for both `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox` for a 8th day running. The token probably can't see the private iOS suite, and the web app's repo name may be different (the public repos seen include `Cratebox-Linux`). I didn't notify because this was already reported in the last 48 hours of logs.
-- **Your action:** give `GH_TOKEN` access to the private iOS suite and confirm the web app's repo name. Until then, the #1-priority repo isn't being monitored at all.
-
-I rewrote `docs/status.md` (updated 2026-12-13 09:47 UTC; next scheduled run is self-improve at 18:00 UTC) and logged this run in `memory/logs/2026-12-13.md`.
+- **Skills:** none have failed or are stuck. Success rates are 100% for the four that have run: self-improve, github-monitor, heartbeat and install-skill. autoresearch and auto-workflow haven't run yet, which is expected because they only run on demand.
+- **PRs and issues:** there are no open PRs and no open tracked issues.
+- **The one flag:** github-monitor can't resolve `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox` ("Could not resolve to a Repository"). This has happened for eight days running. Its token can't see either repo, so no Cratebox PRs, issues or releases are being monitored. This is an access fix on your side, not a skill fix.
+- **Files changed:** I rewrote `docs/status.md` (updated 2026-12-14 17:21 UTC) and logged the heartbeat entry in `memory/logs/2026-12-14.md`.
 
 ## Summary
-- Ran the ambient fleet check. The overall verdict is 🟡 WATCH.
-- Rewrote `docs/status.md`.
-- Created `memory/logs/2026-12-13.md`.
-- Follow-up for you: fix the GitHub token scope and the repo name.
+- Ran the ambient fleet check, rewrote the status page and logged `STATUS_PAGE=WATCH`.
+- Follow-up for you: give the monitor token access to both Cratebox repos, or swap in one that has it.
