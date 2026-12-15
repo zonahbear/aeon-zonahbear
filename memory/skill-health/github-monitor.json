@@ -1,12 +1,12 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-14T17:21:38Z",
+  "last_analyzed": "2026-12-15T13:30:40Z",
   "quality_score": 1,
-  "assessment": "Honest failure report: both repo scans errored on access, so no PRs, issues, or releases were read. The diagnosis and fix are useful, but the monitor delivered no result.",
+  "assessment": "The monitor failed on every repo call (\"Could not resolve to a Repository\"), so no urgency tiers or notifications were produced; the diagnosis and follow-up are honest but this is an error output, not a completed scan.",
   "flags": [
     "api_error"
   ],
-  "avg_score": 1.11,
+  "avg_score": 1.1,
   "history": [
     {
       "date": "2026-12-06",
@@ -60,6 +60,12 @@
       "date": "2026-12-14",
       "score": 1,
       "ts": "2026-12-14T17:21:38Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 1,
+      "ts": "2026-12-15T13:30:40Z",
       "harness": "claude"
     }
   ]
