@@ -24,8 +24,8 @@
     "last_failed": "2026-12-18T15:04:46Z"
   },
   "self-improve": {
-    "last_dispatch": "2026-12-17T18:25:03Z",
-    "last_status": "failed",
+    "last_dispatch": "2026-12-19T19:49:36Z",
+    "last_status": "dispatched",
     "last_success": "2026-12-14T01:54:48Z",
     "total_runs": 9,
     "total_successes": 5,
