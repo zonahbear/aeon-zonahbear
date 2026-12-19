@@ -1,0 +1,97 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "🚨 Aeon fleet degraded"
+      },
+      "children": [
+        "h_failed",
+        "table_failed",
+        "sep_1",
+        "alert_cause",
+        "text_fix",
+        "sep_2",
+        "alert_warn"
+      ]
+    },
+    "h_failed": {
+      "type": "Heading",
+      "props": {
+        "text": "🔴 FAILED",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "table_failed": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Skill",
+          "Status",
+          "Details"
+        ],
+        "rows": [
+          [
+            "github-monitor",
+            "FAILED",
+            "5 in a row, last 2026-12-18"
+          ],
+          [
+            "heartbeat",
+            "FAILED",
+            "5 in a row"
+          ],
+          [
+            "self-improve",
+            "FAILED",
+            "4 in a row"
+          ]
+        ]
+      },
+      "children": []
+    },
+    "sep_1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "alert_cause": {
+      "type": "Alert",
+      "props": {
+        "title": "Shared cause",
+        "message": "\"Your organization has disabled Claude subscription access for Claude Code\"",
+        "type": "error"
+      },
+      "children": []
+    },
+    "text_fix": {
+      "type": "Text",
+      "props": {
+        "text": "Fix: set an Anthropic API key (or have the org admin re-enable access). Until then, no iOS suite or web app monitoring is running.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep_2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "alert_warn": {
+      "type": "Alert",
+      "props": {
+        "title": "🟡 github-monitor",
+        "message": "github-monitor also couldn't resolve zonahbear/cratebox-iOS-suite or zonahbear/cratebox in the logs through 12-15. Check the token's repo access.",
+        "type": "warning"
+      },
+      "children": []
+    }
+  }
+}
