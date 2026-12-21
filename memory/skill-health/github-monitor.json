@@ -1,8 +1,8 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-20T14:30:57Z",
+  "last_analyzed": "2026-12-21T17:54:14Z",
   "quality_score": 1,
-  "assessment": "The monitor failed all six repo queries, so it produced no PR, issue, or release signal; the honest error report and log entry do not complete the watch job.",
+  "assessment": "The monitor could not reach either repo (GraphQL 'Could not resolve to a Repository' on every call), so it produced no urgency, triage, release, or PR signal; the honest error report and log entry are accurate but the job itself failed.",
   "flags": [
     "api_error"
   ],
@@ -78,6 +78,12 @@
       "date": "2026-12-20",
       "score": 1,
       "ts": "2026-12-20T14:30:57Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-21",
+      "score": 1,
+      "ts": "2026-12-21T17:54:14Z",
       "harness": "claude"
     }
   ]
