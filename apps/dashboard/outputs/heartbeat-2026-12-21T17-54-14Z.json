@@ -1,0 +1,108 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat"
+      },
+      "children": [
+        "watch_badge",
+        "alert",
+        "detail",
+        "repos",
+        "sep",
+        "other",
+        "stats"
+      ]
+    },
+    "watch_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "🟡 WATCH",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "type": "warning",
+        "title": "github-monitor still can't see zonahbear/cratebox-iOS-suite or zonahbear/cratebox",
+        "message": "GraphQL \"could not resolve\" / REST 404. The iOS suite isn't being monitored. First reported 12-19, unchanged since."
+      },
+      "children": []
+    },
+    "detail": {
+      "type": "Text",
+      "props": {
+        "text": "The run token likely needs access to both private repos.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "repos": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Repo",
+          "Status"
+        ],
+        "rows": [
+          [
+            "zonahbear/cratebox-iOS-suite",
+            "Not monitored (GraphQL could not resolve / REST 404)"
+          ],
+          [
+            "zonahbear/cratebox",
+            "Not monitored (GraphQL could not resolve / REST 404)"
+          ]
+        ]
+      },
+      "children": []
+    },
+    "sep": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "other": {
+      "type": "Text",
+      "props": {
+        "text": "Nothing else failing.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "stats": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "pr_stat",
+        "issue_stat"
+      ]
+    },
+    "pr_stat": {
+      "type": "Stat",
+      "props": {
+        "label": "Open PRs",
+        "value": "0"
+      },
+      "children": []
+    },
+    "issue_stat": {
+      "type": "Stat",
+      "props": {
+        "label": "Urgent issues",
+        "value": "0"
+      },
+      "children": []
+    }
+  }
+}
