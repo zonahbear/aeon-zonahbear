@@ -1,12 +1,14 @@
-GitHub Monitor couldn't scan either repo today, so I have no signal on the iOS suite or the web app. Every `gh` call failed with GraphQL "Could not resolve to a Repository" for both `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox`. The run token can't see them.
+The GitHub monitor couldn't scan either repo today, so the iOS suite is still unmonitored. This is the 4th day in a row.
 
-This is the third day in a row (12-19, 12-20, today). I didn't send a notification, because the problem was already reported on 12-19 and the SKILL.md rules say not to notify when every repo errors.
+**Result:** `GITHUB_MONITOR_ERROR`. I sent no notification, because every repo errored and the heartbeat raised this on 12-21.
 
-**You need to fix this:** give the token this workflow runs with read access to both repos. The default `GITHUB_TOKEN` can't see other repos, especially the private iOS suite, so you'll likely need a personal access token or GitHub App token with `repo` read access. Until then, any iOS suite issue, failing build or PR goes unseen.
-
-While fixing the log I briefly changed a heading in `memory/logs/2026-12-20.md` by mistake. I reverted it right away, so that file is back to how it was.
+- `zonahbear/cratebox-iOS-suite`: `gh_error(not-resolved)`. The PR and issue calls returned "Could not resolve to a Repository".
+- `zonahbear/cratebox`: the same error.
+- **Cause:** the run's GitHub token can't see either repo. The iOS suite is private, so the token very likely lacks access to it.
+- **Fix, for you:** give the token used by the Actions runs (`GH_TOKEN`) read access to both repos. It needs at least contents, issues, pull requests and metadata read.
+- **Skill bug (for whoever edits the skill):** the release call in `skills/github-monitor/SKILL.md` asks `gh release list` for a `url` field, which it doesn't support. It would fail even with access, so drop `url` and build the link from the tag.
 
 ## Summary
-- Ran the monitor view over both repos. All collection calls failed with `gh_error(not-resolved)`.
-- Created `memory/logs/2026-12-21.md` with the `GITHUB_MONITOR_ERROR` entry.
-- No notification sent. The operator needs to fix the token's repo access.
+- Ran the monitor view over both repos and hit the access error on every call.
+- Added a `### github-monitor` entry to `memory/logs/2026-12-22.md`.
+- No other files changed.

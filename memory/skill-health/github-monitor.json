@@ -1,12 +1,12 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-21T17:54:14Z",
-  "quality_score": 1,
-  "assessment": "The monitor could not reach either repo (GraphQL 'Could not resolve to a Repository' on every call), so it produced no urgency, triage, release, or PR signal; the honest error report and log entry are accurate but the job itself failed.",
+  "last_analyzed": "2026-12-22T14:58:47Z",
+  "quality_score": 2,
+  "assessment": "Honest, specific failure report with a plausible diagnosis, but the monitor view was never produced, so the skill's core job was not delivered.",
   "flags": [
     "api_error"
   ],
-  "avg_score": 1.08,
+  "avg_score": 1.14,
   "history": [
     {
       "date": "2026-12-06",
@@ -84,6 +84,12 @@
       "date": "2026-12-21",
       "score": 1,
       "ts": "2026-12-21T17:54:14Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-22",
+      "score": 2,
+      "ts": "2026-12-22T14:58:47Z",
       "harness": "claude"
     }
   ]
