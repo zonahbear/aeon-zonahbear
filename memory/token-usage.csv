@@ -37,3 +37,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-22,github-monitor,claude-sonnet-5-5,8,1988,121751,31066
 2026-12-23,heartbeat,claude-sonnet-5-5,12,2693,199321,31151
 2026-12-23,github-monitor,claude-sonnet-5-5,10,2229,165178,31766
+2026-12-23,self-improve,claude-sonnet-5-5,14,2426,204128,23110

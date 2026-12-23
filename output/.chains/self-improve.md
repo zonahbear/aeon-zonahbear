@@ -1,10 +1,12 @@
-I made no change this run and opened no PR. I found nothing in the repo that a fix could address.
+I found one small fix but didn't ship it, because the required dry-run check was blocked.
 
-The only recurring failure is `github-monitor`. It has failed three days in a row (12-19 to 12-21) because the run's GitHub token can't see `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox`. The error is "Could not resolve to a Repository". That's a token-permission problem, so no skill or config edit would fix it. The operator needs to give `GH_TOKEN` read access to both repos. Until then the iOS suite, which is the top priority, isn't being monitored. I didn't send a notification because it was already reported on 12-19 and 12-21.
-
-There are 0 open improvement PRs, and heartbeat shows no other skill failing.
+- **The fix:** the release lookup in `skills/github-monitor/SKILL.md` asks `gh release list` for a `url` field, which that command doesn't support. The change was to drop `url` and build the link from the repo and tag.
+- **Why it stopped:** `./scripts/dry-run.sh run github-monitor` needed approval and was denied. The skill says not to open a PR without that check passing, so I reverted my edit. No branch or PR was created, and nothing was sent via `./notify`.
+- **The bigger problem:** `github-monitor` can't see `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox`. It has failed this way since 12-19, so the iOS suite isn't being monitored. Only you can fix it: give the run's `GH_TOKEN` read access to both repos. The `url` fix wouldn't help until then.
+- **State:** there are 0 open improvement PRs.
 
 ## Summary
-- Ran self-improve in improve mode and found nothing fixable in the repo.
-- Created `memory/logs/2026-12-22.md` with the log entry.
-- Follow-up for the operator: grant the run token read access to both Cratebox repos.
+- Checked open PRs (0) and the last 2 days of logs.
+- Drafted the `url` fix, then reverted it when the dry-run gate was denied.
+- Logged the run in `memory/logs/2026-12-23.md` under `### self-improve`.
+- Follow-up: re-run self-improve with dry-run approved to ship the `url` fix, and grant the token access to both Cratebox repos.
