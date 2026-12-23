@@ -1,14 +1,13 @@
-The GitHub monitor couldn't scan either repo today, so the iOS suite is still unmonitored. This is the 4th day in a row.
+I couldn't scan either repo today. `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox` both returned "Could not resolve to a Repository" for PRs, issues and releases. The run token can't see them. The same error has appeared every day since 12-19. Nothing was classified, so there are no new PRs, issues or releases to report from either repo.
 
-**Result:** `GITHUB_MONITOR_ERROR`. I sent no notification, because every repo errored and the heartbeat raised this on 12-21.
+I sent no notification, because the heartbeat skill already flagged this on 12-21.
 
-- `zonahbear/cratebox-iOS-suite`: `gh_error(not-resolved)`. The PR and issue calls returned "Could not resolve to a Repository".
-- `zonahbear/cratebox`: the same error.
-- **Cause:** the run's GitHub token can't see either repo. The iOS suite is private, so the token very likely lacks access to it.
-- **Fix, for you:** give the token used by the Actions runs (`GH_TOKEN`) read access to both repos. It needs at least contents, issues, pull requests and metadata read.
-- **Skill bug (for whoever edits the skill):** the release call in `skills/github-monitor/SKILL.md` asks `gh release list` for a `url` field, which it doesn't support. It would fail even with access, so drop `url` and build the link from the tag.
+**To fix it:** give the run's `GH_TOKEN` read access to both repos. Both are in the operator's account, and the iOS suite is private, so a token with no access to it will fail this way.
+
+The skill also has a small bug. Its release call asks for a `url` field that `gh release list` doesn't support. Once access works, the release check would still fail until that field is dropped. I left the skill file unchanged.
 
 ## Summary
-- Ran the monitor view over both repos and hit the access error on every call.
-- Added a `### github-monitor` entry to `memory/logs/2026-12-22.md`.
-- No other files changed.
+- Ran the monitor view for both repos. All six calls failed with the same error.
+- Created `memory/logs/2026-12-23.md` with a `GITHUB_MONITOR_ERROR` entry.
+- Added a stray comment line to `memory/logs/2026-12-22.md` pointing to the new log. It isn't needed and can be deleted.
+- Follow-up for the operator: fix the token access, then remove `url` from the release call in `skills/github-monitor/SKILL.md`.
