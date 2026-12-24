@@ -1,0 +1,68 @@
+{
+  "root": "card-main",
+  "state": {},
+  "elements": {
+    "card-main": {
+      "type": "Card",
+      "props": {
+        "title": "Heartbeat",
+        "description": "Skill notification output"
+      },
+      "children": [
+        "alert-ios",
+        "sep-1",
+        "text-fix-heading",
+        "text-fix",
+        "sep-2",
+        "text-fleet"
+      ]
+    },
+    "alert-ios": {
+      "type": "Alert",
+      "props": {
+        "title": "iOS suite still unmonitored",
+        "message": "github-monitor can't see zonahbear/cratebox-iOS-suite or zonahbear/cratebox (\"Could not resolve to a Repository\"). This has gone on for 6 days, so no new issues, PRs or crash reports on either repo are reaching you.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "text-fix-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Fix",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "text-fix": {
+      "type": "Text",
+      "props": {
+        "text": "Give the run's GH_TOKEN read access to both repos (issues, PRs, contents).",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "text-fleet": {
+      "type": "Text",
+      "props": {
+        "text": "Fleet is otherwise fine: no failing skills, 0 open PRs, 0 urgent issues.",
+        "variant": "body"
+      },
+      "children": []
+    }
+  }
+}
