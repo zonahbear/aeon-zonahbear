@@ -1,12 +1,12 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-23T15:47:46Z",
-  "quality_score": 1,
-  "assessment": "Honest error report: all six monitor calls failed with 'Could not resolve to a Repository' because the run token lacks access, so nothing was scanned or classified; the diagnosis and follow-ups are clear but the job itself did not complete.",
+  "last_analyzed": "2026-12-24T16:28:34Z",
+  "quality_score": 2,
+  "assessment": "Honest, specific failure report with a clear fix, but the monitor collected no PR, issue, or release data for either repo, so the skill's job was not performed.",
   "flags": [
     "api_error"
   ],
-  "avg_score": 1.13,
+  "avg_score": 1.19,
   "history": [
     {
       "date": "2026-12-06",
@@ -96,6 +96,12 @@
       "date": "2026-12-23",
       "score": 1,
       "ts": "2026-12-23T15:47:46Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-24",
+      "score": 2,
+      "ts": "2026-12-24T16:28:34Z",
       "harness": "claude"
     }
   ]

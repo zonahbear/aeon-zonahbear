@@ -1,13 +1,12 @@
-I couldn't scan either repo today. `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox` both returned "Could not resolve to a Repository" for PRs, issues and releases. The run token can't see them. The same error has appeared every day since 12-19. Nothing was classified, so there are no new PRs, issues or releases to report from either repo.
+The GitHub monitor couldn't scan either repo today. This is the 6th day in a row the run token has failed on both. Every call returned "Could not resolve to a Repository", for `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox`. So the iOS suite, your top priority, isn't being watched.
 
-I sent no notification, because the heartbeat skill already flagged this on 12-21.
+The release call also fails because `gh release list` doesn't support the `url` field. That's secondary, and the access problem would block it anyway.
 
-**To fix it:** give the run's `GH_TOKEN` read access to both repos. Both are in the operator's account, and the iOS suite is private, so a token with no access to it will fail this way.
+I sent no notification. Every repo errored, and the heartbeat already warned about this today.
 
-The skill also has a small bug. Its release call asks for a `url` field that `gh release list` doesn't support. Once access works, the release check would still fail until that field is dropped. I left the skill file unchanged.
+**To fix it:** give the token the monitor runs with (`GH_TOKEN`) read access to both repos. The iOS suite is private, so the token needs read access to private repos. Until that's done, there is no PR, issue or release signal for either repo.
 
 ## Summary
-- Ran the monitor view for both repos. All six calls failed with the same error.
-- Created `memory/logs/2026-12-23.md` with a `GITHUB_MONITOR_ERROR` entry.
-- Added a stray comment line to `memory/logs/2026-12-22.md` pointing to the new log. It isn't needed and can be deleted.
-- Follow-up for the operator: fix the token access, then remove `url` from the release call in `skills/github-monitor/SKILL.md`.
+- Ran the combined monitor on both repos. Each call failed at the repo lookup, so no PRs, issues or releases were collected.
+- Appended a `GITHUB_MONITOR_ERROR` entry to `memory/logs/2026-12-24.md`.
+- Follow-up for you: the token access fix above. Once that's done, the release call also needs `url` removed from its `--json` field list.
