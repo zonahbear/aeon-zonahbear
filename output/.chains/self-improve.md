@@ -1,12 +1,15 @@
-I found one small fix but didn't ship it, because the required dry-run check was blocked.
+I didn't open a PR, because the required dry-run gate couldn't run. `./scripts/dry-run.sh run github-monitor` needed approval and was denied. Per the skill, I reverted my edit, so nothing in the repo has changed apart from the log entry.
 
-- **The fix:** the release lookup in `skills/github-monitor/SKILL.md` asks `gh release list` for a `url` field, which that command doesn't support. The change was to drop `url` and build the link from the repo and tag.
-- **Why it stopped:** `./scripts/dry-run.sh run github-monitor` needed approval and was denied. The skill says not to open a PR without that check passing, so I reverted my edit. No branch or PR was created, and nothing was sent via `./notify`.
-- **The bigger problem:** `github-monitor` can't see `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox`. It has failed this way since 12-19, so the iOS suite isn't being monitored. Only you can fix it: give the run's `GH_TOKEN` read access to both repos. The `url` fix wouldn't help until then.
-- **State:** there are 0 open improvement PRs.
+**What I found:**
+- **The real blocker is on your side.** `github-monitor` has failed for 7 days in a row because the run token can't see `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox`. That means the iOS suite isn't being monitored. A skill edit can't fix this: `GH_TOKEN` needs read access to both repos.
+- **There is also a small bug in the skill.** The release check in `skills/github-monitor/SKILL.md` (line 99) asks `gh release list` for a `url` field it doesn't support, which makes that call fail. I drafted the fix: drop `url` from `--json` and build the link as `https://github.com/<REPO>/releases/tag/<tagName>`.
+- **No PR pile-up.** There are 0 open improvement PRs.
+
+**Follow-ups:**
+1. Give `GH_TOKEN` read access to both Cratebox repos. This is the high-priority one.
+2. Approve the dry-run on the next run, or apply the one-line `url` fix by hand.
 
 ## Summary
-- Checked open PRs (0) and the last 2 days of logs.
-- Drafted the `url` fix, then reverted it when the dry-run gate was denied.
-- Logged the run in `memory/logs/2026-12-23.md` under `### self-improve`.
-- Follow-up: re-run self-improve with dry-run approved to ship the `url` fix, and grant the token access to both Cratebox repos.
+- Mode: improve
+- Files modified: `memory/logs/2026-12-25.md`, which has the `### self-improve` entry. `skills/github-monitor/SKILL.md` was edited and then reverted.
+- No PR was opened and no notification was sent.

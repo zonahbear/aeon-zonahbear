@@ -1,10 +1,10 @@
 {
   "skill": "self-improve",
-  "last_analyzed": "2026-12-23T21:19:22Z",
+  "last_analyzed": "2026-12-25T21:37:14Z",
   "quality_score": 4,
-  "assessment": "Substantive, honest audit: it reports a blocked dry-run gate, reverts the unshipped fix, names the token-access root cause, and gives concrete follow-ups, though the specifics (repos, dates, log path) are not independently verifiable here.",
+  "assessment": "Substantive, honest self-improvement audit: it reports the denied dry-run gate, reverts the unverified edit, identifies a plausible token-access root cause and a specific SKILL.md bug, and gives actionable follow-ups; the specifics are plausible for the skill's job and not obviously invented.",
   "flags": [],
-  "avg_score": 3.88,
+  "avg_score": 3.89,
   "history": [
     {
       "date": "2026-12-06",
@@ -52,6 +52,12 @@
       "date": "2026-12-23",
       "score": 4,
       "ts": "2026-12-23T21:19:22Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-25",
+      "score": 4,
+      "ts": "2026-12-25T21:37:14Z",
       "harness": "claude"
     }
   ]
