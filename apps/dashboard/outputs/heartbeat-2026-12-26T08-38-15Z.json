@@ -1,0 +1,93 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat"
+      },
+      "children": [
+        "alert",
+        "t1",
+        "t2",
+        "sep1",
+        "minor",
+        "t3",
+        "sep2",
+        "prs",
+        "t4"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "🟡 WATCH: iOS suite is not being monitored (8th day)",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "t1": {
+      "type": "Text",
+      "props": {
+        "text": "The run token can't see `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox`, so github-monitor reports nothing on them. Issues, crashes and feedback would go unseen.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "t2": {
+      "type": "Text",
+      "props": {
+        "text": "Fix: give the Actions `GH_TOKEN` (a PAT) read access to both repos (Contents, Issues, Pull requests, Metadata).",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "minor": {
+      "type": "Badge",
+      "props": {
+        "text": "Minor",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "t3": {
+      "type": "Text",
+      "props": {
+        "text": "github-monitor's release call uses an invalid `url` field. Drop `url` from `--json` at skills/github-monitor/SKILL.md line 99.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "prs": {
+      "type": "Stat",
+      "props": {
+        "label": "Open PRs",
+        "value": "0"
+      },
+      "children": []
+    },
+    "t4": {
+      "type": "Text",
+      "props": {
+        "text": "All skills otherwise healthy, 0 open PRs.",
+        "variant": "body"
+      },
+      "children": []
+    }
+  }
+}
