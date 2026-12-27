@@ -1,12 +1,12 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-26T15:18:06Z",
+  "last_analyzed": "2026-12-27T10:13:09Z",
   "quality_score": 1,
-  "assessment": "The monitor failed on both repos (gh could not resolve either repository), so no PRs, issues, or releases were scanned; the report is an honest error account with a logged failure, not a monitoring result.",
+  "assessment": "The run returned GITHUB_MONITOR_ERROR for both repos, so no monitor output was produced; the diagnosis and operator steps are clear, but the scan itself failed.",
   "flags": [
     "api_error"
   ],
-  "avg_score": 1.17,
+  "avg_score": 1.16,
   "history": [
     {
       "date": "2026-12-06",
@@ -114,6 +114,12 @@
       "date": "2026-12-26",
       "score": 1,
       "ts": "2026-12-26T15:18:06Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-27",
+      "score": 1,
+      "ts": "2026-12-27T10:13:09Z",
       "harness": "claude"
     }
   ]
