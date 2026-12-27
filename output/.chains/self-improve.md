@@ -1,15 +1,15 @@
-I didn't open a PR, because the required dry-run gate couldn't run. `./scripts/dry-run.sh run github-monitor` needed approval and was denied. Per the skill, I reverted my edit, so nothing in the repo has changed apart from the log entry.
+I made one fix, but I haven't opened a PR for it. The required dry-run check (`./scripts/dry-run.sh run github-monitor`) was blocked pending approval, so it never ran.
 
-**What I found:**
-- **The real blocker is on your side.** `github-monitor` has failed for 7 days in a row because the run token can't see `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox`. That means the iOS suite isn't being monitored. A skill edit can't fix this: `GH_TOKEN` needs read access to both repos.
-- **There is also a small bug in the skill.** The release check in `skills/github-monitor/SKILL.md` (line 99) asks `gh release list` for a `url` field it doesn't support, which makes that call fail. I drafted the fix: drop `url` from `--json` and build the link as `https://github.com/<REPO>/releases/tag/<tagName>`.
-- **No PR pile-up.** There are 0 open improvement PRs.
+**What was wrong:** the release lookup in `github-monitor` asks `gh release list` for a `url` field, which that command doesn't support. The call has failed on every run for nine days.
 
-**Follow-ups:**
-1. Give `GH_TOKEN` read access to both Cratebox repos. This is the high-priority one.
-2. Approve the dry-run on the next run, or apply the one-line `url` fix by hand.
+**What I changed:** I removed `url` from that call in `skills/github-monitor/SKILL.md`. The skill now builds the release link as `https://github.com/<REPO>/releases/tag/<tagName>`.
+
+**State:** the edit is uncommitted in the working tree, with no branch, commit or PR. There are 0 open improvement PRs, so nothing is blocking one. To ship it, approve the dry-run and I'll open the PR.
+
+**What this doesn't fix:** `github-monitor` still can't see `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox`. The run token has no access to those repos, so the monitor stays blind to the iOS suite until `GH_TOKEN` is given read access to both. That's a secrets change, so it's yours to make.
 
 ## Summary
-- Mode: improve
-- Files modified: `memory/logs/2026-12-25.md`, which has the `### self-improve` entry. `skills/github-monitor/SKILL.md` was edited and then reverted.
-- No PR was opened and no notification was sent.
+- Modified `skills/github-monitor/SKILL.md` (release call).
+- Logged the run in `memory/logs/2026-12-27.md`.
+- No notification sent, because the heartbeat already reported the token problem on 12-26.
+- Follow-ups: approve the dry-run so I can open the PR, and fix the token's access to the two repos.

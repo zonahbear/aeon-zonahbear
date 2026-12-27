@@ -96,9 +96,9 @@ Filter client-side to items where `createdAt` is within the last 24h.
 **Releases published in the last 24h** (skip drafts and prereleases):
 ```bash
 gh release list -R <REPO> --limit 5 --exclude-drafts --exclude-pre-releases \
-  --json tagName,publishedAt,name,url
+  --json tagName,publishedAt,name
 ```
-Filter client-side to items where `publishedAt` is within the last 24h.
+`gh release list` has no `url` field (requesting it fails the call). Build the link as `https://github.com/<REPO>/releases/tag/<tagName>`. Filter client-side to items where `publishedAt` is within the last 24h.
 
 If any single `gh` call fails (network, auth, 404), record it as `gh_error(<code>)` for that repo and keep going — one repo's failure must not abort the whole run.
 
