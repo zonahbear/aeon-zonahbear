@@ -1,0 +1,105 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat"
+      },
+      "children": [
+        "alert",
+        "fix_heading",
+        "fix_text",
+        "sep1",
+        "status_heading",
+        "status_text",
+        "stats_row"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "WATCH: github-monitor",
+        "message": "github-monitor still can't see zonahbear/cratebox-iOS-suite or zonahbear/cratebox (10th day). The iOS suite, your #1 priority, is getting no issue, PR or release monitoring.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "fix_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Fix",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "fix_text": {
+      "type": "Text",
+      "props": {
+        "text": "Give the run's GH_TOKEN read access to both repos. The release call's `url` fix is already drafted in the working tree, not committed.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "status_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Everything else",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "status_text": {
+      "type": "Text",
+      "props": {
+        "text": "Everything else is fine: no failing skills, 0 open PRs, 0 open issues.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "stats_row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat_failing",
+        "stat_prs",
+        "stat_issues"
+      ]
+    },
+    "stat_failing": {
+      "type": "Stat",
+      "props": {
+        "label": "Failing skills",
+        "value": "0"
+      },
+      "children": []
+    },
+    "stat_prs": {
+      "type": "Stat",
+      "props": {
+        "label": "Open PRs",
+        "value": "0"
+      },
+      "children": []
+    },
+    "stat_issues": {
+      "type": "Stat",
+      "props": {
+        "label": "Open issues",
+        "value": "0"
+      },
+      "children": []
+    }
+  }
+}
