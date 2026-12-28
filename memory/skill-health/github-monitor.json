@@ -1,12 +1,12 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-27T10:13:09Z",
+  "last_analyzed": "2026-12-28T09:46:24Z",
   "quality_score": 1,
-  "assessment": "The run returned GITHUB_MONITOR_ERROR for both repos, so no monitor output was produced; the diagnosis and operator steps are clear, but the scan itself failed.",
+  "assessment": "Error output: every gh call failed with 'Could not resolve to a Repository', so no PR, issue, or release monitoring was produced, though the failure is diagnosed clearly and logged.",
   "flags": [
     "api_error"
   ],
-  "avg_score": 1.16,
+  "avg_score": 1.15,
   "history": [
     {
       "date": "2026-12-06",
@@ -120,6 +120,12 @@
       "date": "2026-12-27",
       "score": 1,
       "ts": "2026-12-27T10:13:09Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-28",
+      "score": 1,
+      "ts": "2026-12-28T09:46:24Z",
       "harness": "claude"
     }
   ]
