@@ -1,15 +1,10 @@
-I made one fix, but I haven't opened a PR for it. The required dry-run check (`./scripts/dry-run.sh run github-monitor`) was blocked pending approval, so it never ran.
+self-improve found nothing to fix this run, so I changed no skills and opened no PR. I sent no notification.
 
-**What was wrong:** the release lookup in `github-monitor` asks `gh release list` for a `url` field, which that command doesn't support. The call has failed on every run for nine days.
-
-**What I changed:** I removed `url` from that call in `skills/github-monitor/SKILL.md`. The skill now builds the release link as `https://github.com/<REPO>/releases/tag/<tagName>`.
-
-**State:** the edit is uncommitted in the working tree, with no branch, commit or PR. There are 0 open improvement PRs, so nothing is blocking one. To ship it, approve the dry-run and I'll open the PR.
-
-**What this doesn't fix:** `github-monitor` still can't see `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox`. The run token has no access to those repos, so the monitor stays blind to the iOS suite until `GH_TOKEN` is given read access to both. That's a secrets change, so it's yours to make.
+- **Open PRs:** there are none, so the 3-PR limit isn't a factor.
+- **Skill health:** no skill is failing in the 12-28 and 12-29 logs.
+- **Recurring problem:** github-monitor has failed for 11 days. It can't resolve `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox` with the run token, and the error is "Could not resolve to a Repository". The fix is an operator one. Give `GH_TOKEN` read access to both repos, for example a PAT with `repo` scope for the private iOS suite. No skill edit can solve that. Heartbeat already re-notified you on 12-28.
 
 ## Summary
-- Modified `skills/github-monitor/SKILL.md` (release call).
-- Logged the run in `memory/logs/2026-12-27.md`.
-- No notification sent, because the heartbeat already reported the token problem on 12-26.
-- Follow-ups: approve the dry-run so I can open the PR, and fix the token's access to the two repos.
+- Checked the open-PR count, the last two days of logs and heartbeat status.
+- Changed only `memory/logs/2026-12-29.md`, where I appended the `### self-improve` entry.
+- **Follow-up for you:** fix the token access above. Until you do, nothing is monitoring the iOS suite, your #1 priority.
