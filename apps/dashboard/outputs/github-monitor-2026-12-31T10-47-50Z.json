@@ -1,0 +1,138 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "GitHub Monitor",
+        "description": "Skill output: github-monitor"
+      },
+      "children": [
+        "alert",
+        "stat_days",
+        "sep1",
+        "h_affected",
+        "table_repos",
+        "sep2",
+        "h_fix",
+        "fix_text",
+        "fix_badges",
+        "error_detail"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "Monitoring blocked",
+        "message": "GitHub Monitor can't see zonahbear/cratebox-iOS-suite or zonahbear/cratebox (13th day, GraphQL 'Could not resolve to a Repository'). No PRs, issues or releases are being checked, including the #1 priority iOS suite.",
+        "type": "error"
+      },
+      "children": []
+    },
+    "stat_days": {
+      "type": "Stat",
+      "props": {
+        "label": "Days failing",
+        "value": "13"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_affected": {
+      "type": "Heading",
+      "props": {
+        "text": "Affected repositories",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "table_repos": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Repository",
+          "Priority",
+          "Status"
+        ],
+        "rows": [
+          [
+            "zonahbear/cratebox-iOS-suite",
+            "#1 (iOS suite)",
+            "Not visible to monitor"
+          ],
+          [
+            "zonahbear/cratebox",
+            "Not stated",
+            "Not visible to monitor"
+          ]
+        ]
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_fix": {
+      "type": "Heading",
+      "props": {
+        "text": "Fix",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "fix_text": {
+      "type": "Text",
+      "props": {
+        "text": "Give the run's GH_TOKEN a PAT with read access (repo scope) to both repos.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "fix_badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_token",
+        "badge_scope"
+      ]
+    },
+    "badge_token": {
+      "type": "Badge",
+      "props": {
+        "text": "GH_TOKEN",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "badge_scope": {
+      "type": "Badge",
+      "props": {
+        "text": "repo scope",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "error_detail": {
+      "type": "Text",
+      "props": {
+        "text": "Error: GraphQL 'Could not resolve to a Repository'",
+        "variant": "muted"
+      },
+      "children": []
+    }
+  }
+}
