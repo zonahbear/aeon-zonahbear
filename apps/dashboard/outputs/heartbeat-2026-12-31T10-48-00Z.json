@@ -1,0 +1,115 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Heartbeat",
+        "description": "Skill: heartbeat"
+      },
+      "children": [
+        "heading",
+        "alert",
+        "watch_badge",
+        "fix",
+        "sep",
+        "green_heading",
+        "green_text",
+        "stats"
+      ]
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "⚠️ Heartbeat: iOS suite not monitored",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "🟡 WATCH",
+        "message": "github-monitor can't see zonahbear/cratebox-iOS-suite or zonahbear/cratebox (13th day, \"Could not resolve to a Repository\"). iOS suite issues, builds and crash reports are not being watched.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "watch_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "WATCH",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "fix": {
+      "type": "Text",
+      "props": {
+        "text": "Fix: give the run's GH_TOKEN read access to both repos.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "green_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Everything else is green",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "green_text": {
+      "type": "Text",
+      "props": {
+        "text": "Everything else is green: no failing skills, 0 open PRs, 0 urgent issues.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_failing",
+        "stat_prs",
+        "stat_urgent"
+      ]
+    },
+    "stat_failing": {
+      "type": "Stat",
+      "props": {
+        "label": "Failing skills",
+        "value": "0"
+      },
+      "children": []
+    },
+    "stat_prs": {
+      "type": "Stat",
+      "props": {
+        "label": "Open PRs",
+        "value": "0"
+      },
+      "children": []
+    },
+    "stat_urgent": {
+      "type": "Stat",
+      "props": {
+        "label": "Urgent issues",
+        "value": "0"
+      },
+      "children": []
+    }
+  }
+}
