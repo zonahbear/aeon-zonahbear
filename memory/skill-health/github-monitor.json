@@ -1,12 +1,12 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2026-12-31T10:47:50Z",
+  "last_analyzed": "2027-01-01T16:06:34Z",
   "quality_score": 1,
-  "assessment": "Run failed: GraphQL 'Could not resolve to a Repository' blocked all PR, issue, and release checks for both repos, so no monitor output was produced; the error and the GH_TOKEN fix are stated plainly.",
+  "assessment": "The run failed: all six gh calls errored, so no PR, issue, or release data was scanned. The error report is honest and well-diagnosed, but the skill's core job was not completed.",
   "flags": [
     "api_error"
   ],
-  "avg_score": 1.22,
+  "avg_score": 1.21,
   "history": [
     {
       "date": "2026-12-06",
@@ -144,6 +144,12 @@
       "date": "2026-12-31",
       "score": 1,
       "ts": "2026-12-31T10:47:50Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2027-01-01",
+      "score": 1,
+      "ts": "2027-01-01T16:06:34Z",
       "harness": "claude"
     }
   ]
