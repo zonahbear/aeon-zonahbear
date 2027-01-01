@@ -1,13 +1,13 @@
-I found nothing to fix in improve mode, so I made no change and opened no PR.
+I made no change this run. There was nothing a skill edit could fix, so I opened no PR and sent no notification.
 
-- **Open PRs:** there are 0, so the 3-PR limit wasn't a factor.
-- **Recent logs:** the only failure is `github-monitor`. For 13 days it has errored with "Could not resolve to a Repository" on both `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox`. That means the run token can't see either repo.
-- **Why I left it:** a skill edit can't fix a token without read access to those repos, and this skill isn't allowed to change secrets. The operator needs to give `GH_TOKEN` (or a PAT) read access to both repos. The iOS suite is the top priority, so the monitor is blind on it until that's done.
-- **Everything else:** no skill has consecutive failures, and `heartbeat` is reporting WATCH only because of the same token problem.
+- **Only failure:** `github-monitor` has failed for 14 days in a row. Its token can't see `zonahbear/cratebox-iOS-suite` or `zonahbear/cratebox` (GraphQL "Could not resolve to a Repository"). Fixing it means giving `GH_TOKEN` read access to both repos, which is a secrets change and outside this skill's scope.
+- **Everything else:** no other skill has consecutive failures, and there are 0 open improvement PRs.
 
-I logged the run under `### self-improve` in `memory/logs/2026-12-31.md` and sent no notification. `github-monitor` and `heartbeat` already warned about the token today.
+**This blocks your #1 priority.** The iOS suite is currently not being monitored at all, so new issues or build problems there won't be surfaced.
+
+I logged the run in `memory/logs/2027-01-01.md`.
 
 ## Summary
-- Mode: improve. No change made, no PR opened.
-- Modified: `memory/logs/2026-12-31.md` (log entry only).
-- Follow-up for the operator: grant `GH_TOKEN` read access to `zonahbear/cratebox-iOS-suite` and `zonahbear/cratebox`.
+- Mode: improve (no focus area).
+- Files modified: `memory/logs/2027-01-01.md` (log entry only).
+- Follow-up for you: give `GH_TOKEN` read access to both Cratebox repos.
