@@ -1,12 +1,12 @@
 {
   "skill": "github-monitor",
-  "last_analyzed": "2027-01-01T16:06:34Z",
+  "last_analyzed": "2027-01-02T10:17:05Z",
   "quality_score": 1,
-  "assessment": "The run failed: all six gh calls errored, so no PR, issue, or release data was scanned. The error report is honest and well-diagnosed, but the skill's core job was not completed.",
+  "assessment": "Every gh call failed with 'Could not resolve to a Repository', so no monitoring result was produced; the honest error report and fix guidance do not substitute for the scan.",
   "flags": [
     "api_error"
   ],
-  "avg_score": 1.21,
+  "avg_score": 1.2,
   "history": [
     {
       "date": "2026-12-06",
@@ -150,6 +150,12 @@
       "date": "2027-01-01",
       "score": 1,
       "ts": "2027-01-01T16:06:34Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2027-01-02",
+      "score": 1,
+      "ts": "2027-01-02T10:17:05Z",
       "harness": "claude"
     }
   ]
