@@ -11,8 +11,8 @@
     "last_quality_score": 3
   },
   "github-monitor": {
-    "last_dispatch": "2027-01-01T16:05:47Z",
-    "last_status": "success",
+    "last_dispatch": "2027-01-02T10:16:28Z",
+    "last_status": "dispatched",
     "last_success": "2027-01-01T16:06:36Z",
     "total_runs": 29,
     "total_successes": 24,
@@ -37,8 +37,8 @@
     "last_failed": "2026-12-17T18:25:34Z"
   },
   "heartbeat": {
-    "last_dispatch": "2027-01-01T16:05:47Z",
-    "last_status": "success",
+    "last_dispatch": "2027-01-02T10:16:28Z",
+    "last_status": "dispatched",
     "last_success": "2027-01-01T16:06:35Z",
     "total_runs": 29,
     "total_successes": 24,
